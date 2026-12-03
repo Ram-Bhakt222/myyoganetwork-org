@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(location.protocol==='http:'&&/(^|\.)myyoganetwork\.org$/.test(location.hostname)){location.replace('https://myyoganetwork.org'+location.pathname+location.search+location.hash);}</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -671,6 +672,19 @@
         box.innerHTML = '<div class="act-empty">Read our latest articles on the blog. '
           + '<a href="https://www.myyoganetwork.com/blogs" target="_blank" rel="noopener">Open the blog →</a></div>';
       });
+  })();
+  // If the community embed never reports in (blocked frame, forum down), show a link instead of a blank box.
+  (function communityFallback(){
+    var ok = false;
+    window.addEventListener('message', function(e){ if(e && e.data && e.data.type === 'discourse-resize') ok = true; });
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        if(ok) return;
+        var l = document.querySelector('d-topics-list');
+        if(l) l.innerHTML = '<div class="act-list"><div class="act-empty">See what members are discussing right now. '
+          + '<a href="https://community.myyoganetwork.org/latest" target="_blank" rel="noopener">Browse the latest topics →</a></div></div>';
+      }, 7000);
+    });
   })();
 </script>
 
