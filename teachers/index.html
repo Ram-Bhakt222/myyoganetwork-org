@@ -136,6 +136,8 @@
   form label{display:block;font-size:.85rem;font-weight:600;color:var(--forest);margin:12px 0 6px}
   form input,form textarea,form select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--cream)}
   form .btn{width:100%;margin-top:18px;border:0}
+  form label.opt{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink-soft);font-size:.9rem;margin:18px 0 0;line-height:1.5}
+  form label.opt input{width:18px;height:18px;flex:none;margin-top:3px;padding:0}
   form .fine{font-size:.82rem;margin:12px 0 0;text-align:center}
 
   footer.site{background:#18312f;color:#d9d2c1;font-size:.9rem}
@@ -303,6 +305,8 @@
         <option>A place for my insurance and clearances</option>
         <option>Not sure yet</option>
       </select>
+      <label class="opt" for="research"><input id="research" name="research" type="checkbox" />
+        <span>Optional: when this feature is ready, research my public teaching presence (my website, studio listings and public profiles) and draft my profile for me to review. Nothing is published without my approval.</span></label>
       <button class="btn signup-cta" type="submit">Add me to the list →</button>
       <p class="fine">This opens an email to Ram in your mail app. Nothing is stored on this page.</p>
     </form>
@@ -332,7 +336,8 @@
       +"%0D%0AEmail: "+encodeURIComponent(v('email'))
       +"%0D%0ACity: "+encodeURIComponent(v('city'))
       +"%0D%0ATeaches: "+encodeURIComponent(v('teach'))
-      +"%0D%0AWould use first: "+encodeURIComponent(v('want'));
+      +"%0D%0AWould use first: "+encodeURIComponent(v('want'))
+      +"%0D%0AResearch me and draft my profile: "+(document.getElementById('research').checked?"Yes":"No");
     window.location.href="mailto:ram@myyoganetwork.com?subject="
       +encodeURIComponent("Teacher app early access — "+v('name'))+"&body="+body;
     return false;
