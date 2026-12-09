@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(location.protocol==='http:'&&/(^|\.)myyoganetwork\.org$/.test(location.hostname)){location.replace('https://myyoganetwork.org'+location.pathname+location.search+location.hash);}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Teacher App (early access) — My Yoga Network</title>
+<meta name="description" content="We're building a mobile-friendly app for yoga teachers: a profile, private-session booking and payment, and one place for your credentials. Join the early-access list." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Ram Bhakt — My Yoga Network" />
+<link rel="canonical" href="https://myyoganetwork.org/teachers/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The My Yoga Network teacher app — early access" />
+<meta property="og:description" content="A profile, private-session booking and payment, and one place for your credentials. In development now. Join the early-access list." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="My Yoga Network" />
+<meta property="og:url" content="https://myyoganetwork.org/teachers/" />
+<meta property="og:image" content="https://myyoganetwork.org/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The My Yoga Network teacher app — early access" />
+<meta name="twitter:description" content="A profile, private-session booking and payment, and one place for your credentials. In development now." />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://myyoganetwork.org/teachers/#webpage",
+      "url": "https://myyoganetwork.org/teachers/",
+      "name": "Teacher App (early access) — My Yoga Network",
+      "isPartOf": { "@id": "https://myyoganetwork.org/#organization" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the teacher app available now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not yet. It is in development. Join the early-access list and we will email you when the first version is ready to try." }
+        },
+        {
+          "@type": "Question",
+          "name": "What will the first version do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The first version focuses on private sessions: a teacher profile, a session with a time, place, length and price, and a way for a student to book and pay. Workshops and group classes come after that." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to download anything?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is a web app that works in your phone's browser, and you can add it to your home screen." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    /* MYN brand palette — teal + sand + gold (same tokens as the home page) */
+    --ink:#1f2d2b; --ink-soft:#46544f; --sage:#6f998f; --forest:#1f6f6b;
+    --forest-dark:#15514e; --sand:#efe7d8; --cream:#faf7f1; --gold:#c08a3e; --line:#dfd6c5; --white:#ffffff;
+    --radius:16px; --shadow:0 10px 40px rgba(31,45,43,.10);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.18;color:var(--ink)}
+  h1{font-size:clamp(2.1rem,5vw,3.2rem)}
+  h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:.5em}
+  h3{font-size:1.18rem}
+  p{margin-bottom:1rem;color:var(--ink-soft)}
+  a{color:var(--forest);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:.8em}
+  .btn{display:inline-block;background:linear-gradient(135deg,#1f6f6b 0%,#6f998f 100%);color:#fff;padding:15px 28px;border-radius:50px;font-weight:600;font-size:1rem;transition:.2s;border:2px solid transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--forest-dark);border-color:var(--forest-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--forest)}
+  .btn.ghost:hover{background:var(--forest);color:#fff}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.25rem;color:var(--forest);font-weight:600}
+  .nav .links{display:flex;align-items:center;gap:22px}
+  .nav .links a.plain{font-size:.95rem;color:var(--ink-soft);font-weight:500}
+  .nav .links a.plain:hover{color:var(--forest)}
+  .nav .btn{padding:10px 20px;font-size:.92rem;white-space:nowrap}
+
+  .hero{background:linear-gradient(160deg,#faf7f1 0%,#efe7d8 100%)}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1 span{color:var(--gold);font-style:italic}
+  .hero p.lead{font-size:1.15rem;max-width:34em;margin:1.1em 0 1.6em}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .status{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.82rem;font-weight:700;color:var(--forest);margin-bottom:1.1em}
+  .status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+
+  /* phone sketch: an illustration of the plan, not a screenshot */
+  .phone{max-width:300px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:22px 18px}
+  .phone .cap{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--sage);font-weight:700;margin-bottom:12px;text-align:center}
+  .phone .row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--cream)}
+  .phone .row strong{display:block;font-family:var(--serif);font-size:1rem;color:var(--ink)}
+  .phone .row small{color:var(--ink-soft);font-size:.82rem}
+  .phone .pill{display:block;text-align:center;background:var(--forest);color:#fff;border-radius:30px;padding:10px;font-weight:600;font-size:.9rem;margin-top:4px}
+  .phone .note{font-size:.74rem;color:var(--ink-soft);text-align:center;margin:12px 0 0}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 4px 18px rgba(31,44,40,.05)}
+  .card .n{width:40px;height:40px;border-radius:50%;background:var(--sand);color:var(--forest);font-family:var(--serif);font-weight:600;font-size:1.1rem;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card h3{margin-bottom:.4em}
+  .card p{font-size:.96rem;margin:0}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+  ul.check{list-style:none;margin:1em 0 0}
+  ul.check li{padding-left:30px;position:relative;margin-bottom:.7em;color:var(--ink-soft)}
+  ul.check li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--sage)}
+  ul.check li::after{content:"";position:absolute;left:5px;top:.62em;width:5px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg)}
+  ul.later{list-style:none;margin:1em 0 0}
+  ul.later li{padding-left:30px;position:relative;margin-bottom:.7em;color:var(--ink-soft)}
+  ul.later li::before{content:"";position:absolute;left:1px;top:.5em;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  details summary{font-family:var(--serif);font-size:1.08rem;color:var(--forest);cursor:pointer;list-style:none;font-weight:600}
+  details summary::-webkit-details-marker{display:none}
+  details[open] summary{margin-bottom:10px}
+  details p{margin:0;font-size:.97rem}
+
+  .contact{background:linear-gradient(160deg,#faf7f1,#efe7d8)}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);max-width:560px;margin:0 auto}
+  form label{display:block;font-size:.85rem;font-weight:600;color:var(--forest);margin:12px 0 6px}
+  form input,form textarea,form select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--cream)}
+  form .btn{width:100%;margin-top:18px;border:0}
+  form .fine{font-size:.82rem;margin:12px 0 0;text-align:center}
+
+  footer.site{background:#18312f;color:#d9d2c1;font-size:.9rem}
+  footer.site .wrap{padding-top:40px;padding-bottom:30px}
+  footer.site a{color:#e7efe8}
+  footer.site .flinks{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 22px}
+  .legal{border-top:1px solid #2f4744;padding-top:18px;color:#9fb0a9;font-size:.82rem}
+
+  @media(max-width:860px){
+    section{padding:56px 0}
+    .hero .grid,.split{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .nav .links a.plain{display:none}
+  }
+</style>
+<!-- ===== PostHog (Level 2 "Watch": autocapture, heatmaps, scrollmaps, session replay) ===== -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_xsAwiiW9XAaYuSnypR6kvHxdRtx35WK7Eqyaasfsjaho', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-05-30',
+    enable_heatmaps: true,
+    person_profiles: 'identified_only'
+  });
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="brand" aria-label="My Yoga Network (.org) home"><svg class="logomark" style="height:30px;width:30px;display:block;flex:none" viewBox="3 2 29 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g clip-path="url(#mynHdrClip)"><path d="M17.3229 17.2837C17.327 17.2917 17.3282 17.3009 17.3263 17.3097C17.3244 17.3185 17.3195 17.3264 17.3125 17.3321C17.3055 17.3377 17.2967 17.3408 17.2877 17.3407C17.2787 17.3406 17.27 17.3375 17.263 17.3318C15.9268 16.1765 6.95686 8.26928 9.67694 6.43756C12.2004 4.74125 16.4043 6.57727 17.5408 7.12974C17.5548 7.13632 17.5661 7.14764 17.5726 7.1617C17.5792 7.17576 17.5805 7.19167 17.5765 7.20664C17.5725 7.22162 17.5634 7.2347 17.5507 7.24361C17.538 7.25252 17.5226 7.25668 17.5071 7.25537C16.3648 7.19509 12.6148 7.16706 13.442 9.44056C14.306 11.8158 16.7804 16.309 17.3229 17.2837Z" fill="#6D4DF2"/><path d="M17.5278 17.221C17.5268 17.231 17.5219 17.2401 17.5142 17.2465C17.5065 17.2528 17.4966 17.2558 17.4866 17.2549C17.4767 17.2539 17.4675 17.249 17.4612 17.2413C17.4548 17.2336 17.4518 17.2237 17.4528 17.2137C17.3258 15.4463 16.5724 3.51674 19.7936 4.13832C22.7765 4.72385 24.4493 9.00224 24.8619 10.1986C24.8672 10.2131 24.8673 10.229 24.8621 10.2435C24.8569 10.2581 24.8468 10.2703 24.8335 10.2782C24.8202 10.2861 24.8046 10.289 24.7894 10.2866C24.7741 10.2841 24.7602 10.2764 24.7501 10.2648C23.9831 9.41806 21.3523 6.74464 20.3294 8.93493C19.2613 11.2221 17.8343 16.149 17.5278 17.221Z" fill="#6D4DF2"/><path d="M17.7162 17.3228C17.7082 17.3269 17.699 17.3281 17.6902 17.3262C17.6814 17.3243 17.6735 17.3195 17.6678 17.3124C17.6622 17.3054 17.6591 17.2967 17.6592 17.2876C17.6593 17.2786 17.6624 17.2699 17.6681 17.2629C18.8254 15.9273 26.7306 6.95681 28.5623 9.67689C30.2606 12.2009 28.4226 16.4042 27.8702 17.5407C27.8636 17.5548 27.8523 17.566 27.8382 17.5726C27.8241 17.5791 27.8082 17.5805 27.7933 17.5765C27.7783 17.5725 27.7652 17.5633 27.7563 17.5506C27.7474 17.5379 27.7432 17.5225 27.7445 17.5071C27.8053 16.3628 27.8328 12.6148 25.5599 13.4399C23.188 14.307 18.6909 16.7804 17.7162 17.3228Z" fill="#6D4DF2"/><path d="M17.779 17.5277C17.769 17.5268 17.7599 17.5219 17.7535 17.5142C17.7472 17.5065 17.7442 17.4965 17.7451 17.4866C17.7461 17.4766 17.751 17.4675 17.7587 17.4611C17.7664 17.4548 17.7763 17.4518 17.7863 17.4527C19.5497 17.3246 31.4873 16.5735 30.8537 19.7914C30.2682 22.7743 25.9978 24.4492 24.7935 24.8597C24.779 24.865 24.7631 24.8651 24.7485 24.8599C24.734 24.8547 24.7217 24.8446 24.7138 24.8313C24.706 24.8181 24.703 24.8024 24.7054 24.7872C24.7079 24.7719 24.7156 24.758 24.7272 24.7479C25.574 23.9809 28.2474 21.3501 26.0571 20.3272C23.7839 19.2628 18.851 17.8342 17.779 17.5277Z" fill="#6D4DF2"/><path d="M17.6774 17.7163C17.6733 17.7083 17.6721 17.6991 17.674 17.6903C17.6759 17.6815 17.6807 17.6736 17.6878 17.6679C17.6948 17.6623 17.7035 17.6592 17.7126 17.6593C17.7216 17.6594 17.7303 17.6625 17.7373 17.6682C19.0729 18.8255 28.0434 26.7307 25.3233 28.5624C22.8013 30.2613 18.596 28.4227 17.4595 27.8703C17.4454 27.8637 17.4342 27.8524 17.4276 27.8383C17.4211 27.8242 17.4197 27.8083 17.4237 27.7934C17.4277 27.7784 17.4369 27.7653 17.4496 27.7564C17.4623 27.7475 17.4777 27.7433 17.4931 27.7446C18.6354 27.8049 22.3854 27.8329 21.5583 25.5594C20.6932 23.1881 18.2198 18.691 17.6774 17.7163Z" fill="#6D4DF2"/><path d="M17.4722 17.779C17.4727 17.774 17.4742 17.7693 17.4765 17.7649C17.4788 17.7605 17.482 17.7567 17.4858 17.7535C17.4896 17.7504 17.494 17.748 17.4988 17.7466C17.5035 17.7451 17.5085 17.7446 17.5134 17.7451C17.5183 17.7456 17.5231 17.747 17.5275 17.7494C17.5318 17.7517 17.5357 17.7548 17.5388 17.7587C17.542 17.7625 17.5443 17.7669 17.5458 17.7716C17.5472 17.7763 17.5477 17.7813 17.5472 17.7862C17.6753 19.5497 18.4265 31.4872 15.2086 30.8537C12.2257 30.2682 10.5527 25.9983 10.1403 24.7935C10.135 24.779 10.1349 24.7631 10.1401 24.7485C10.1452 24.734 10.1554 24.7217 10.1686 24.7138C10.1819 24.7059 10.1975 24.703 10.2128 24.7054C10.228 24.7079 10.2419 24.7156 10.2521 24.7272C11.0191 25.574 13.6499 28.2474 14.6728 26.0571C15.7331 23.7828 17.1658 18.851 17.4722 17.779Z" fill="#6D4DF2"/><path d="M17.2836 17.6771C17.2916 17.673 17.3008 17.6719 17.3096 17.6737C17.3184 17.6756 17.3263 17.6805 17.332 17.6875C17.3376 17.6946 17.3406 17.7033 17.3406 17.7124C17.3405 17.7214 17.3374 17.7301 17.3316 17.737C16.1764 19.0733 8.26916 28.0432 6.43744 25.3231C4.7406 22.8016 6.57715 18.5958 7.12961 17.4593C7.1362 17.4452 7.14751 17.4339 7.16157 17.4274C7.17563 17.4209 7.19154 17.4195 7.20652 17.4235C7.22149 17.4275 7.23458 17.4367 7.24349 17.4494C7.2524 17.4621 7.25656 17.4775 7.25525 17.4929C7.19497 18.6352 7.16694 22.3852 9.44044 21.5581C11.8157 20.6941 16.3089 18.2196 17.2836 17.6771Z" fill="#6D4DF2"/><path d="M17.2212 17.4723C17.2261 17.4727 17.2309 17.4742 17.2353 17.4765C17.2397 17.4788 17.2435 17.482 17.2467 17.4858C17.2498 17.4896 17.2522 17.494 17.2536 17.4988C17.2551 17.5035 17.2556 17.5085 17.2551 17.5134C17.2546 17.5183 17.2532 17.5231 17.2508 17.5275C17.2485 17.5318 17.2453 17.5357 17.2415 17.5389C17.2377 17.542 17.2333 17.5444 17.2286 17.5458C17.2238 17.5472 17.2189 17.5477 17.2139 17.5473C15.4465 17.6743 3.51693 18.4276 4.13852 15.2064C4.72405 12.2235 9.0019 10.5527 10.1988 10.1382C10.2133 10.1329 10.2292 10.1328 10.2437 10.138C10.2582 10.1431 10.2705 10.1532 10.2784 10.1665C10.2863 10.1798 10.2892 10.1954 10.2868 10.2107C10.2843 10.2259 10.2766 10.2398 10.265 10.25C9.41826 11.017 6.74483 13.6477 8.93513 14.6707C11.2234 15.7348 16.1486 17.1678 17.2212 17.4723Z" fill="#6D4DF2"/></g><defs><clipPath id="mynHdrClip"><rect width="27" height="27" fill="white" transform="translate(7.9541 0.965942) rotate(15)"/></clipPath></defs></svg><span class="brandtext">My Yoga Network<em style="color:var(--sage);font-style:normal">.org</em></span></a>
+    <div class="links">
+      <a class="plain" href="/">Home</a>
+      <a class="plain" href="#first">What's first</a>
+      <a class="plain" href="#faq">Questions</a>
+      <a href="#early" class="btn signup-cta">Get early access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap grid">
+    <div>
+      <span class="status">In development · not live yet</span>
+      <p class="eyebrow">My Yoga Network · for teachers</p>
+      <h1 id="h1">Your teaching, your bookings, <span>one place on your phone.</span></h1>
+      <p class="lead">We're building a web app for working yoga teachers. The first version does one job well: you set up a private session, a student books it and pays, and you both get a confirmation. No download needed.</p>
+      <div class="cta-row">
+        <a href="#early" class="btn signup-cta">Join the early-access list</a>
+        <a href="#first" class="btn ghost">See what's first</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="Sketch of the planned private-session screen">
+      <p class="cap">Planned screen · sketch</p>
+      <div class="row"><strong>Private session</strong><small>One student · 60 minutes</small></div>
+      <div class="row"><strong>When and where</strong><small>You choose the time and the place</small></div>
+      <div class="row"><strong>Price</strong><small>You set it; the student pays when they book</small></div>
+      <span class="pill">Student books and pays</span>
+      <p class="note">An illustration of the plan, not a screenshot.</p>
+    </div>
+  </div>
+</section>
+
+<section id="first" style="background:#fff" aria-labelledby="fh">
+  <div class="wrap">
+    <p class="eyebrow">Version one</p>
+    <h2 id="fh">Private sessions first</h2>
+    <p style="max-width:46em">One teacher, one student, one time, one price. It's the simplest booking there is, so it's where we start. Group classes and workshops build on the same flow.</p>
+    <div class="steps">
+      <article class="card">
+        <div class="n">1</div>
+        <h3>Set up your profile</h3>
+        <p>Who you are, what you teach, and where. This becomes the page you share with students.</p>
+      </article>
+      <article class="card">
+        <div class="n">2</div>
+        <h3>Offer a private session</h3>
+        <p>Choose the time, place, length and price. You stay in charge of your own rates.</p>
+      </article>
+      <article class="card">
+        <div class="n">3</div>
+        <h3>A student books and pays</h3>
+        <p>They pick an open time and pay online. You both get a confirmation, and the booking shows in your profile.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="nh">
+  <div class="wrap split">
+    <div class="panel">
+      <p class="eyebrow">Also in the first build</p>
+      <h3>The basics a working teacher needs</h3>
+      <ul class="check">
+        <li>Works in your phone's browser; add it to your home screen</li>
+        <li>Sign in with the same My Yoga Network account</li>
+        <li>Any platform fee shown to you clearly, before you accept a booking</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Planned next</p>
+      <h3 id="nh">What comes after private sessions</h3>
+      <ul class="later">
+        <li>Workshops and group classes, with a limit on how many people can book</li>
+        <li>One place for your paperwork: insurance certificate, ID, and clearances some schools and venues ask for</li>
+        <li>A public profile page that local searches and directories can find</li>
+        <li>Spaces to teach in, through partner venues</li>
+        <li>A personal assistant that suggests your next step; you approve anything it does</li>
+      </ul>
+      <p style="font-size:.88rem;margin:1.2em 0 0">This is a plan, not a promise of dates. We'll share progress with the early-access list.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#fff" aria-labelledby="qh">
+  <div class="wrap" style="max-width:820px">
+    <p class="eyebrow">Questions</p>
+    <h2 id="qh">Straight answers</h2>
+    <details>
+      <summary>Is the teacher app available now?</summary>
+      <p>Not yet. It is in development. Join the early-access list and we'll email you when the first version is ready to try.</p>
+    </details>
+    <details>
+      <summary>What will the first version do?</summary>
+      <p>Private sessions: a teacher profile, a session with a time, place, length and price, and a way for a student to book and pay. Workshops and group classes come after that.</p>
+    </details>
+    <details>
+      <summary>Do I need to download anything?</summary>
+      <p>No. It's a web app that works in your phone's browser, and you can add it to your home screen.</p>
+    </details>
+    <details>
+      <summary>What does it cost?</summary>
+      <p>Joining the network is free. Pricing for bookings in the app isn't final yet. When it is, you'll see any fee before you accept a booking.</p>
+    </details>
+    <details>
+      <summary>I'm already in the teacher database. Do I need to sign up again?</summary>
+      <p>Add your name to the early-access list below so we know you want to try the app. Your place in the database doesn't change.</p>
+    </details>
+  </div>
+</section>
+
+<section id="early" class="contact" aria-labelledby="eh">
+  <div class="wrap">
+    <div style="text-align:center;max-width:620px;margin:0 auto 26px">
+      <p class="eyebrow">Early access</p>
+      <h2 id="eh">Be one of the first teachers to try it</h2>
+      <p style="margin:0">Tell us a little about how you teach. Early-access teachers help decide what gets built next.</p>
+    </div>
+    <form onsubmit="return sendEarly(event)">
+      <label for="name">Your name</label>
+      <input id="name" name="name" required autocomplete="name" />
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email" />
+      <label for="city">City / area</label>
+      <input id="city" name="city" autocomplete="address-level2" />
+      <label for="teach">What do you teach?</label>
+      <input id="teach" name="teach" placeholder="e.g. vinyasa, yoga therapy, sound bath, Pilates" />
+      <label for="want">What would you use first?</label>
+      <select id="want" name="want">
+        <option>Private-session booking and payment</option>
+        <option>Workshops and group classes</option>
+        <option>A public profile page</option>
+        <option>A place for my insurance and clearances</option>
+        <option>Not sure yet</option>
+      </select>
+      <button class="btn signup-cta" type="submit">Add me to the list →</button>
+      <p class="fine">This opens an email to Ram in your mail app. Nothing is stored on this page.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="My Yoga Network home"><svg class="logomark" style="height:30px;width:30px;display:block;flex:none" viewBox="3 2 29 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g clip-path="url(#mynFtrClip)"><path d="M17.3229 16.7841C17.327 16.7921 17.3282 16.8013 17.3263 16.8101C17.3244 16.8189 17.3195 16.8268 17.3125 16.8325C17.3055 16.8381 17.2967 16.8411 17.2877 16.8411C17.2787 16.841 17.27 16.8379 17.263 16.8321C15.9268 15.6769 6.95686 7.76966 9.67694 5.93794C12.2004 4.24163 16.4043 6.07765 17.5408 6.63012C17.5548 6.6367 17.5661 6.64802 17.5726 6.66208C17.5792 6.67614 17.5805 6.69205 17.5765 6.70702C17.5725 6.722 17.5634 6.73509 17.5507 6.74399C17.538 6.7529 17.5226 6.75706 17.5071 6.75575C16.3648 6.69547 12.6148 6.66744 13.442 8.94094C14.306 11.3162 16.7804 15.8094 17.3229 16.7841Z" fill="#6D4DF2"/><path d="M17.5278 16.721C17.5268 16.7309 17.5219 16.7401 17.5142 16.7464C17.5065 16.7528 17.4966 16.7558 17.4866 16.7548C17.4767 16.7539 17.4675 16.749 17.4612 16.7413C17.4548 16.7335 17.4518 16.7236 17.4528 16.7137C17.3258 14.9462 16.5724 3.01667 19.7936 3.63826C22.7765 4.22378 24.4493 8.50217 24.8619 9.69849C24.8672 9.71299 24.8673 9.72889 24.8621 9.74343C24.8569 9.75798 24.8468 9.77026 24.8335 9.77813C24.8202 9.786 24.8046 9.78897 24.7894 9.78652C24.7741 9.78407 24.7602 9.77636 24.7501 9.76472C23.9831 8.918 21.3523 6.24457 20.3294 8.43486C19.2613 10.7221 17.8343 15.6489 17.5278 16.721Z" fill="#6D4DF2"/><path d="M17.7162 16.8229C17.7082 16.827 17.699 16.8282 17.6902 16.8263C17.6814 16.8244 17.6735 16.8196 17.6678 16.8125C17.6622 16.8055 17.6591 16.7967 17.6592 16.7877C17.6593 16.7787 17.6624 16.77 17.6681 16.763C18.8254 15.4273 26.7306 6.45689 28.5623 9.17697C30.2606 11.701 28.4226 15.9043 27.8702 17.0408C27.8636 17.0549 27.8523 17.0661 27.8382 17.0727C27.8241 17.0792 27.8082 17.0806 27.7933 17.0766C27.7783 17.0726 27.7652 17.0634 27.7563 17.0507C27.7474 17.038 27.7432 17.0226 27.7445 17.0072C27.8053 15.8629 27.8328 12.1149 25.5599 12.94C23.188 13.8071 18.6909 16.2804 17.7162 16.8229Z" fill="#6D4DF2"/><path d="M17.779 17.0277C17.769 17.0267 17.7599 17.0219 17.7535 17.0141C17.7472 17.0064 17.7442 16.9965 17.7451 16.9866C17.7461 16.9766 17.751 16.9675 17.7587 16.9611C17.7664 16.9548 17.7763 16.9517 17.7863 16.9527C19.5497 16.8246 31.4873 16.0734 30.8537 19.2914C30.2682 22.2743 25.9978 23.9492 24.7935 24.3596C24.779 24.365 24.7631 24.3651 24.7485 24.3599C24.734 24.3547 24.7217 24.3446 24.7138 24.3313C24.706 24.318 24.703 24.3024 24.7054 24.2872C24.7079 24.2719 24.7156 24.258 24.7272 24.2479C25.574 23.4809 28.2474 20.8501 26.0571 19.8272C23.7839 18.7628 18.851 17.3342 17.779 17.0277Z" fill="#6D4DF2"/><path d="M17.6774 17.2162C17.6733 17.2082 17.6721 17.199 17.674 17.1902C17.6759 17.1814 17.6807 17.1735 17.6878 17.1678C17.6948 17.1622 17.7035 17.1591 17.7126 17.1592C17.7216 17.1593 17.7303 17.1624 17.7373 17.1682C19.0729 18.3254 28.0434 26.2306 25.3233 28.0624C22.8013 29.7612 18.596 27.9226 17.4595 27.3702C17.4454 27.3636 17.4342 27.3523 17.4276 27.3382C17.4211 27.3242 17.4197 27.3082 17.4237 27.2933C17.4277 27.2783 17.4369 27.2652 17.4496 27.2563C17.4623 27.2474 17.4777 27.2432 17.4931 27.2445C18.6354 27.3048 22.3854 27.3329 21.5583 25.0594C20.6932 22.6881 18.2198 18.1909 17.6774 17.2162Z" fill="#6D4DF2"/><path d="M17.4722 17.2797C17.4727 17.2748 17.4742 17.27 17.4765 17.2656C17.4788 17.2613 17.482 17.2574 17.4858 17.2542C17.4896 17.2511 17.494 17.2487 17.4988 17.2473C17.5035 17.2459 17.5085 17.2454 17.5134 17.2458C17.5183 17.2463 17.5231 17.2478 17.5275 17.2501C17.5318 17.2524 17.5357 17.2556 17.5388 17.2594C17.542 17.2632 17.5443 17.2676 17.5458 17.2723C17.5472 17.2771 17.5477 17.282 17.5472 17.287C17.6753 19.0504 18.4265 30.988 15.2086 30.3544C12.2257 29.7689 10.5527 25.499 10.1403 24.2942C10.135 24.2797 10.1349 24.2638 10.1401 24.2492C10.1452 24.2347 10.1554 24.2224 10.1686 24.2145C10.1819 24.2067 10.1975 24.2037 10.2128 24.2062C10.228 24.2086 10.2419 24.2163 10.2521 24.2279C11.0191 25.0747 13.6499 27.7481 14.6728 25.5578C15.7331 23.2835 17.1658 18.3517 17.4722 17.2797Z" fill="#6D4DF2"/><path d="M17.2836 17.1774C17.2916 17.1733 17.3008 17.1721 17.3096 17.174C17.3184 17.1759 17.3263 17.1808 17.332 17.1878C17.3376 17.1948 17.3406 17.2036 17.3406 17.2126C17.3405 17.2216 17.3374 17.2303 17.3316 17.2373C16.1764 18.5735 8.26916 27.5434 6.43744 24.8233C4.7406 22.3018 6.57715 18.096 7.12961 16.9595C7.1362 16.9455 7.14751 16.9342 7.16157 16.9277C7.17563 16.9211 7.19154 16.9197 7.20652 16.9238C7.22149 16.9278 7.23458 16.9369 7.24349 16.9496C7.2524 16.9623 7.25656 16.9777 7.25525 16.9932C7.19497 18.1355 7.16694 21.8854 9.44044 21.0583C11.8157 20.1943 16.3089 17.7199 17.2836 17.1774Z" fill="#6D4DF2"/><path d="M17.2212 16.9727C17.2261 16.9731 17.2309 16.9746 17.2353 16.9769C17.2397 16.9792 17.2435 16.9824 17.2467 16.9862C17.2498 16.99 17.2522 16.9944 17.2536 16.9992C17.2551 17.0039 17.2556 17.0089 17.2551 17.0138C17.2546 17.0187 17.2532 17.0235 17.2508 17.0279C17.2485 17.0322 17.2453 17.0361 17.2415 17.0392C17.2377 17.0424 17.2333 17.0447 17.2286 17.0462C17.2238 17.0476 17.2189 17.0481 17.2139 17.0477C15.4465 17.1747 3.51693 17.928 4.13852 14.7068C4.72405 11.7239 9.0019 10.0531 10.1988 9.63858C10.2133 9.63325 10.2292 9.63317 10.2437 9.63834C10.2582 9.64352 10.2705 9.65363 10.2784 9.66691C10.2863 9.6802 10.2892 9.69582 10.2868 9.71107C10.2843 9.72631 10.2766 9.74022 10.265 9.75037C9.41826 10.5174 6.74483 13.1481 8.93513 14.171C11.2234 15.2352 16.1486 16.6682 17.2212 16.9727Z" fill="#6D4DF2"/></g><defs><clipPath id="mynFtrClip"><rect width="27" height="27" fill="white" transform="translate(7.9541 0.46582) rotate(15)"/></clipPath></defs></svg><span class="brandtext" style="color:#fff">My Yoga Network<em style="color:#d8a95f;font-style:normal">.org</em></span></a>
+    <div class="flinks">
+      <a href="/">myyoganetwork.org home</a>
+      <a href="https://community.myyoganetwork.org" target="_blank" rel="noopener">Community forum</a>
+      <a href="mailto:ram@myyoganetwork.com">ram@myyoganetwork.com</a>
+    </div>
+    <div class="legal">© 2026 My Yoga Network · A movement for working yogis · Tools, community &amp; work for yoga teachers and therapists</div>
+  </div>
+</footer>
+
+<script>
+  // Same mailto handoff as the home page join form: no backend, no storage.
+  function sendEarly(e){
+    e.preventDefault();
+    function v(id){return document.getElementById(id).value;}
+    var body="Name: "+encodeURIComponent(v('name'))
+      +"%0D%0AEmail: "+encodeURIComponent(v('email'))
+      +"%0D%0ACity: "+encodeURIComponent(v('city'))
+      +"%0D%0ATeaches: "+encodeURIComponent(v('teach'))
+      +"%0D%0AWould use first: "+encodeURIComponent(v('want'));
+    window.location.href="mailto:ram@myyoganetwork.com?subject="
+      +encodeURIComponent("Teacher app early access — "+v('name'))+"&body="+body;
+    return false;
+  }
+</script>
+</body>
+</html>
