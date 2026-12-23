@@ -245,6 +245,23 @@
 </style>
 
 <style>
+  /* Network map + running count */
+  .netmap .head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+  .netmap .head>div:first-child{max-width:34em}
+  .netmap .head p{margin:0}
+  .netmap .count{display:flex;align-items:center;gap:14px}
+  .netmap .count strong{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--forest);font-variant-numeric:tabular-nums}
+  .netmap .count span{font-size:.95rem;line-height:1.4;color:var(--ink-soft);max-width:11em}
+  .netmap .mapbox{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .netmap svg{display:block;width:100%;height:auto}
+  .netmap .land{fill:var(--sand);stroke:#fff;stroke-width:.6}
+  .netmap .dot{fill:var(--forest);fill-opacity:.72;stroke:#fff;stroke-width:1}
+  .netmap .dot:hover{fill:var(--gold);fill-opacity:1}
+  .netmap .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:.82rem;line-height:1.3;padding:6px 10px;border-radius:8px;transform:translate(-50%,-135%);white-space:nowrap;opacity:0;transition:opacity .12s}
+  .netmap .tip.on{opacity:1}
+  .netmap .places{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:.92rem;color:var(--ink-soft)}
+  .netmap .places b{color:var(--forest);font-variant-numeric:tabular-nums}
+
   /* Latest activity: blog + community */
   .activity{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;align-items:start}
   .activity h3{font-size:1.25rem;margin-bottom:.6em}
@@ -323,6 +340,28 @@
       <div><span class="num">Free</span><small>To join the community and add yourself to the teacher database</small></div>
       <div><span class="num">.org</span><small>A community-owned home, not another credential mill</small></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ NETWORK MAP + RUNNING COUNT ============ -->
+<section class="netmap" id="network" aria-labelledby="nm">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Who's here</p>
+        <h2 id="nm">The network so far</h2>
+        <p>Yoga teachers who have signed up, shown by state or country.</p>
+      </div>
+      <div class="count"><strong id="netCount">78</strong><span>yoga teachers signed up, from at least <b id="netCountries">10</b> countries</span></div>
+    </div>
+    <div class="mapbox">
+      <svg id="netMap" viewBox="0 0 1000 378" role="img" aria-label="World map of where yoga teachers in the network are based. The list below has the numbers.">
+        <path class="land" d="M312 372L319 374L311 377L303 375L293 369L302 372L309 368L312 372ZM904 336L912 336L911 342L906 343L904 336ZM981 336L984 338L970 352L963 351L964 348L981 336ZM985 323L987 326L996 327L989 337L983 332L985 323ZM0 268L-2 269L-2 268L0 267L0 268ZM1000 268L998 269L998 268L1000 267L1000 268ZM639 260L640 265L631 292L622 292L620 283L623 278L623 267L633 263L637 256L639 260ZM899 260L904 264L907 275L913 279L916 284L925 292L927 300L925 310L921 314L917 326L906 331L891 328L888 323L878 319L873 313L865 310L850 312L843 316L833 317L828 320L820 317L822 312L817 300L815 290L817 283L836 277L842 268L853 261L857 264L868 253L880 257L876 263L887 270L891 270L896 252L899 260ZM802 241L808 240L821 245L818 247L801 244L793 241L795 239L802 241ZM873 225L876 232L884 227L902 233L913 248L919 251L911 250L902 243L896 248L889 245L882 246L885 243L883 237L871 232L863 225L868 223L873 225ZM848 218L846 221L834 222L842 237L834 230L835 238L832 237L830 230L836 219L848 218ZM794 238L785 234L774 217L765 208L771 208L780 216L788 222L795 231L794 238ZM827 217L826 224L823 233L806 230L803 223L805 217L809 217L825 203L831 207L826 213L827 217ZM851 199L848 207L843 200L840 200L851 196L851 199ZM726 205L723 206L723 195L727 201L726 205ZM837 171L840 175L838 182L834 181L837 171ZM279 159L294 166L284 167L281 162L270 159L279 159ZM892 119L890 125L881 126L877 129L875 126L864 128L865 135L859 130L868 124L877 124L887 116L890 108L893 107L894 113L892 119ZM900 100L904 102L898 106L893 104L894 96L900 100ZM157 87L151 87L143 81L151 83L157 87ZM344 81L345 84L351 85L354 90L335 90L342 80L344 81ZM899 81L899 92L895 95L895 81L894 74L896 73L899 81ZM481 77L472 78L473 73L479 69L484 71L481 77ZM492 59L494 67L501 75L505 76L502 81L484 83L488 80L487 74L490 71L484 69L483 64L486 59L492 59ZM263 40L277 45L269 44L262 47L260 44L263 40ZM460 38L462 41L448 46L432 40L439 38L443 40L460 38ZM0 31L15 36L28 39L17 44L11 41L0 39L0 42L-7 43L-2 47L-18 51L-27 56L-31 54L-46 56L-50 60L-47 62L-50 70L-55 71L-64 81L-68 68L-64 62L-60 61L-45 52L-43 48L-55 54L-57 51L-65 52L-72 56L-69 58L-80 59L-80 57L-105 58L-125 70L-116 73L-111 72L-107 75L-111 88L-125 102L-133 102L-146 112L-140 120L-141 125L-149 127L-150 117L-154 116L-155 111L-164 114L-162 108L-174 115L-164 120L-169 125L-161 134L-161 139L-170 154L-178 159L-192 163L-199 162L-206 169L-198 180L-197 190L-208 198L-208 195L-215 188L-222 185L-225 195L-221 202L-213 209L-212 219L-218 215L-224 202L-227 199L-226 190L-230 175L-238 178L-238 172L-246 159L-249 162L-258 163L-264 168L-277 178L-278 193L-285 200L-287 197L-296 178L-298 163L-304 164L-307 160L-316 152L-329 153L-341 151L-343 147L-348 149L-357 145L-361 138L-367 139L-364 145L-356 156L-350 155L-343 149L-343 153L-334 160L-339 169L-346 174L-365 183L-379 187L-382 176L-391 163L-391 160L-402 144L-409 142L-398 161L-396 171L-391 178L-380 188L-377 193L-358 189L-363 203L-371 214L-380 221L-388 229L-392 240L-388 252L-387 263L-390 269L-403 277L-401 284L-403 290L-408 293L-410 301L-422 313L-428 317L-437 316L-446 319L-449 316L-449 310L-458 297L-460 284L-467 272L-468 269L-462 256L-463 246L-467 236L-476 225L-473 214L-476 209L-484 210L-488 205L-497 206L-505 209L-511 208L-521 210L-525 209L-536 201L-541 192L-546 188L-549 181L-546 177L-545 166L-547 164L-540 149L-527 139L-524 130L-516 123L-506 125L-496 121L-474 118L-471 121L-472 127L-469 130L-458 133L-456 135L-447 138L-442 131L-420 136L-416 135L-405 136L-400 123L-404 120L-410 122L-423 120L-427 113L-419 108L-402 105L-393 108L-385 107L-385 104L-398 97L-391 91L-400 93L-399 96L-406 99L-407 95L-415 93L-420 97L-423 104L-420 108L-437 110L-433 116L-440 120L-446 110L-446 106L-456 101L-463 95L-465 100L-456 107L-449 110L-455 117L-457 111L-464 108L-475 99L-482 102L-491 103L-492 106L-498 108L-500 115L-506 120L-515 122L-518 120L-525 120L-526 115L-524 109L-526 103L-522 101L-505 102L-503 94L-513 87L-504 87L-489 79L-487 75L-476 72L-476 64L-471 62L-473 68L-470 72L-461 73L-451 70L-441 69L-441 64L-437 62L-433 64L-435 58L-422 57L-422 54L-436 56L-441 54L-442 48L-429 41L-438 40L-441 43L-450 48L-452 52L-448 55L-453 59L-456 66L-464 68L-471 57L-477 60L-484 59L-486 50L-471 43L-459 34L-447 28L-436 27L-432 25L-422 24L-417 27L-399 30L-388 34L-386 37L-393 39L-406 37L-403 43L-397 45L-397 41L-390 43L-390 40L-376 37L-379 32L-372 33L-371 37L-351 31L-351 33L-337 31L-332 28L-324 29L-310 33L-308 32L-315 25L-306 19L-298 20L-300 24L-295 32L-302 38L-292 34L-297 24L-279 21L-274 23L-276 18L-259 17L-258 14L-241 11L-220 10L-217 8L-191 9L-184 13L-196 16L-185 19L-179 17L-158 20L-158 17L-143 19L-143 22L-135 26L-133 23L-111 24L-110 20L-85 22L-75 25L-58 25L-53 29L-34 29L-29 31L-27 28L-4 29L0 31ZM1000 31L1015 36L1028 39L1017 44L1011 41L1000 39L1000 42L993 43L998 47L982 51L973 56L969 54L954 56L950 60L953 62L950 70L945 71L936 81L932 68L936 62L940 61L955 52L957 48L945 54L943 51L935 52L928 56L931 58L920 59L920 57L895 58L875 70L884 73L889 72L893 75L889 88L875 102L867 102L854 112L860 120L859 125L851 127L850 117L846 116L845 111L836 114L838 108L826 115L836 120L831 125L839 134L839 139L830 154L822 159L808 163L801 162L794 169L802 180L803 190L792 198L792 195L785 188L778 185L775 195L779 202L787 209L788 219L782 215L776 202L773 199L774 190L770 175L762 178L762 172L754 159L751 162L742 163L736 168L723 178L722 193L715 200L713 197L704 178L702 163L696 164L693 160L684 152L671 153L659 151L657 147L652 149L643 145L639 138L633 139L636 145L644 156L650 155L657 149L657 153L666 160L661 169L654 174L635 183L621 187L618 176L609 163L609 160L598 144L591 142L602 161L604 171L609 178L620 188L623 193L642 189L637 203L629 214L620 221L612 229L608 240L612 252L613 263L610 269L597 277L599 284L597 290L592 293L590 301L578 313L572 317L563 316L554 319L551 316L551 310L542 297L540 284L533 272L532 269L538 256L537 246L533 236L524 225L527 214L524 209L516 210L512 205L503 206L495 209L489 208L479 210L475 209L464 201L459 192L454 188L451 181L454 177L455 166L453 164L460 149L473 139L476 130L484 123L494 125L504 121L526 118L529 121L528 127L531 130L542 133L544 135L553 138L558 131L580 136L584 135L595 136L600 123L596 120L590 122L577 120L573 113L581 108L598 105L607 108L615 107L615 104L602 97L609 91L600 93L601 96L594 99L593 95L585 93L580 97L577 104L580 108L563 110L567 116L560 120L554 110L554 106L544 101L537 95L535 100L544 107L551 110L545 117L543 111L536 108L525 99L518 102L509 103L508 106L502 108L500 115L494 120L485 122L482 120L475 120L474 115L476 109L474 103L478 101L495 102L497 94L487 87L496 87L511 79L513 75L524 72L524 64L529 62L527 68L530 72L539 73L549 70L559 69L559 64L563 62L567 64L565 58L578 57L578 54L564 56L559 54L558 48L571 41L562 40L559 43L550 48L548 52L552 55L547 59L544 66L536 68L529 57L523 60L516 59L514 50L529 43L541 34L553 28L564 27L568 25L578 24L583 27L601 30L612 34L614 37L607 39L594 37L597 43L603 45L603 41L610 43L610 40L624 37L621 32L628 33L629 37L649 31L649 33L663 31L668 28L676 29L690 33L692 32L685 25L694 19L702 20L700 24L705 32L698 38L708 34L703 24L721 21L726 23L724 18L741 17L742 14L759 11L780 10L783 8L809 9L816 13L804 16L815 19L821 17L842 20L842 17L857 19L857 22L865 26L867 23L889 24L890 20L915 22L925 25L942 25L947 29L966 29L971 31L973 28L996 29L1000 31ZM248 29L257 36L262 28L274 30L274 36L262 37L257 42L250 44L238 53L237 58L244 64L253 64L264 69L271 69L274 77L278 80L282 76L278 70L287 65L282 59L285 56L283 49L295 49L307 53L308 58L312 61L321 55L329 64L328 66L341 70L345 77L333 83L316 83L302 92L315 86L321 94L334 95L318 101L314 98L305 101L306 107L298 108L290 117L290 123L282 128L274 137L278 148L275 152L267 139L251 138L252 141L237 140L230 146L228 160L234 170L238 172L248 169L249 164L258 162L253 178L266 178L269 181L267 191L274 198L279 196L287 198L290 193L301 188L302 192L309 190L311 193L328 192L327 195L336 200L341 206L353 207L357 211L361 219L365 223L379 229L389 230L402 237L402 247L392 261L390 277L383 286L371 289L365 294L364 302L347 319L338 318L342 325L335 330L327 330L327 335L319 336L324 340L312 351L318 353L308 363L311 368L303 369L303 372L292 367L290 357L294 353L290 352L293 345L297 346L298 340L294 342L297 325L302 312L305 282L305 273L289 263L278 242L274 235L278 230L275 228L278 220L286 212L285 204L280 197L278 201L270 199L262 194L256 186L247 184L237 177L232 179L213 171L206 165L205 159L196 149L188 142L186 136L181 134L181 138L196 157L188 154L188 150L182 147L174 130L166 127L156 114L154 103L156 96L154 88L158 86L146 81L137 70L128 61L120 61L111 57L91 53L89 56L74 59L60 67L42 71L54 67L62 62L45 56L39 51L43 47L53 45L53 42L42 43L33 40L43 37L51 39L41 33L50 27L65 24L77 26L101 27L121 31L144 26L151 29L159 28L184 32L185 34L205 31L210 33L227 34L237 33L238 30L232 28L236 22L242 24L248 29ZM183 19L192 21L199 19L207 20L210 25L220 28L215 31L206 30L185 32L174 28L188 27L172 26L177 24L168 23L173 20L183 19ZM260 19L271 17L276 22L284 20L309 26L314 30L309 31L328 36L322 42L315 38L311 40L319 43L319 48L309 45L316 50L309 49L292 43L284 44L284 41L295 40L296 33L286 31L281 27L274 28L254 27L249 22L254 18L260 19ZM221 17L230 17L232 21L227 24L215 21L221 17ZM241 20L235 22L237 16L249 17L241 20ZM165 24L158 25L150 23L156 18L153 16L173 16L179 18L169 21L165 24ZM903 12L901 14L886 15L882 11L893 11L903 12ZM226 9L227 14L220 14L215 10L226 9ZM199 11L205 14L188 16L189 13L173 13L179 10L197 13L199 11ZM660 26L649 26L643 24L655 14L670 10L689 9L689 10L671 13L662 16L654 21L660 26ZM237 8L246 9L252 12L275 12L272 15L255 16L243 14L237 8ZM177 7L177 9L167 11L159 11L169 7L177 7ZM551 1L560 3L553 4L548 9L531 3L529 1L547 0L551 1ZM571 0L572 1L556 1L548 0L571 0ZM778 3L759 2L753 0L766 0L778 1L778 3ZM258 1L253 5L242 5L241 2L231 0L243 0L258 1ZM310 0L328 0L302 1L286 2L291 4L276 11L251 10L256 5L264 2L246 0L263 0L269 0L280 0L310 0ZM425 0L442 0L437 0L411 0L431 0L436 0L456 0L466 0L451 0L445 3L449 8L445 11L446 16L433 21L440 26L429 24L427 27L438 27L423 32L412 33L405 37L389 40L381 48L380 55L366 53L357 45L350 36L359 28L352 30L345 23L348 21L337 12L330 11L310 11L302 8L315 7L303 7L297 4L317 2L311 0L327 0L326 0L341 0L353 0L360 0L376 0L370 0L379 0L403 0L425 0Z"/>
+        <g id="netDots"></g>
+      </svg>
+      <div class="tip" id="netTip" aria-hidden="true"></div>
+    </div>
+    <ul class="places" id="netPlaces" aria-label="Teachers by country"></ul>
   </div>
 </section>
 
@@ -646,13 +685,91 @@
     return false;
   }
 
+  // Supabase address and public (anon) key, shared by the blog list and the network map.
+  var MYN_SB = "https://fazmwdhhessljlyxndee.supabase.co";
+  var MYN_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhem13ZGhoZXNzbGpseXhuZGVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgyNjUyNzcsImV4cCI6MjA3Mzg0MTI3N30.eqb4M8SnT6HA0wL2Kr3DPCLOAeERkDo86xwX1XMtxSs";
+
+  // Network map + running count. Live totals from network_map_stats() (docs/sql); the snapshot shows
+  // if that call fails. Counts by state or country only: no names, no profile links.
+  (function(){
+    var AT = {"United States":{"Alabama":[33,-87],"Alaska":[64,-152],"Arizona":[34,-112],"Arkansas":[35,-92],"California":[36,-119],"Colorado":[39,-105.5],"Connecticut":[41.6,-72.7],"Delaware":[39,-75.5],"Florida":[28,-82],"Georgia":[33,-83.5],"Hawaii":[20,-156],"Idaho":[44,-114.5],"Illinois":[40,-89],"Indiana":[40,-86],"Iowa":[42,-93.5],"Kansas":[38.5,-98],"Kentucky":[37.5,-85],"Louisiana":[31,-92],"Maine":[45,-69],"Maryland":[39,-76.8],"Massachusetts":[42.3,-71.8],"Michigan":[44,-85],"Minnesota":[46,-94],"Mississippi":[33,-90],"Missouri":[38.5,-92.5],"Montana":[47,-110],"Nebraska":[41.5,-100],"Nevada":[39,-117],"New Hampshire":[43.7,-71.6],"New Jersey":[40,-74.5],"New Mexico":[34.5,-106],"New York":[42.5,-75.5],"North Carolina":[35.5,-79.5],"North Dakota":[47.5,-100.5],"Ohio":[40.3,-82.8],"Oklahoma":[35.5,-97.5],"Oregon":[44,-120.5],"Pennsylvania":[41,-77.5],"Rhode Island":[41.7,-71.5],"South Carolina":[34,-81],"South Dakota":[44.5,-100],"Tennessee":[36,-86],"Texas":[31.5,-99],"Utah":[39.5,-111.5],"Vermont":[44,-72.7],"Virginia":[37.5,-78.5],"Washington":[47.5,-120.5],"West Virginia":[38.6,-80.6],"Wisconsin":[44.5,-90],"Wyoming":[43,-107.5],"District of Columbia":[38.9,-77]},"India":{"Andhra Pradesh":[16,80],"Assam":[26,93],"Bihar":[25.7,85.5],"Chhattisgarh":[21.3,82],"Delhi":[28.6,77.2],"Goa":[15.4,74],"Gujarat":[22.7,71.5],"Haryana":[29.2,76.3],"Himachal Pradesh":[31.9,77.2],"Jharkhand":[23.6,85.5],"Karnataka":[14.7,76],"Kerala":[10.4,76.5],"Madhya Pradesh":[23.5,78.5],"Maharashtra":[19.5,75.5],"Odisha":[20.5,84.5],"Punjab":[30.9,75.4],"Rajasthan":[26.6,73.8],"Tamil Nadu":[11,78.5],"Telangana":[17.9,79.3],"Uttar Pradesh":[27,80.5],"Uttarakhand":[30.1,79.2],"West Bengal":[23.5,87.8]}};
+    var COUNTRY = {"Argentina":[-35,-65],"Australia":[-25,134],"Austria":[47.5,14],"Bali":[-8.4,115],"Belgium":[50.7,4.6],"Brazil":[-10,-52],"Canada":[52,-106],"Chile":[-33,-71],"China":[35,103],"Colombia":[4,-73],"Costa Rica":[10,-84],"Cyprus":[35,33],"Denmark":[56,10],"Ecuador":[-1.5,-78.5],"Egypt":[27,30],"Finland":[63,26],"France":[46.8,2.5],"Germany":[51,10],"Greece":[39,22],"Indonesia":[-2,118],"Ireland":[53,-8],"Israel":[31.5,35],"Italy":[43,12.5],"Japan":[36,138],"Kenya":[0.5,38],"Malaysia":[3.5,102],"Mexico":[23.5,-102],"Nepal":[28.2,84],"Netherlands":[52.3,5.5],"New Zealand":[-42,173],"Nigeria":[9.5,8],"Norway":[61,9],"Pakistan":[30,70],"Peru":[-9.5,-75],"Philippines":[13,122],"Poland":[52,19],"Portugal":[39.5,-8],"Singapore":[1.3,103.8],"South Africa":[-29,24],"South Korea":[36.5,128],"Spain":[40,-3.7],"Sri Lanka":[7.5,80.7],"Sweden":[61,15],"Switzerland":[46.8,8.2],"Taiwan":[23.7,121],"Thailand":[15,101],"Turkey":[39,35],"United Arab Emirates":[24,54],"United Kingdom":[53,-1.5],"United States":[39.5,-98],"Vietnam":[16,107.5],"India":[22.5,79]};
+    var SNAP = {"total":78,"places":[["United States","California",11],["India","Maharashtra",6],["United States","Massachusetts",5],["India",null,3],["India","Karnataka",2],["India","Madhya Pradesh",2],["India","Uttarakhand",2],["United States","Colorado",2],["United States","Florida",2],["United States","New York",2],["United States","Virginia",2],["United States","Washington",2],["Canada",null,1],["Ecuador",null,1],["France",null,1],["India","Andhra Pradesh",1],["India","Bihar",1],["India","Gujarat",1],["India","Haryana",1],["India","Himachal Pradesh",1],["India","Punjab",1],["India","Uttar Pradesh",1],["Malaysia",null,1],["Netherlands",null,1],["Spain",null,1],["United Arab Emirates",null,1],["United Kingdom",null,1],["United States","Arizona",1],["United States","Georgia",1],["United States","Montana",1],["United States","New Hampshire",1],["United States","New Mexico",1],["United States","North Carolina",1],["United States","Oregon",1],["United States","Pennsylvania",1],["United States","Texas",1],["United States","Wisconsin",1]]};
+    var NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function(id){ return document.getElementById(id); };
+    function word(n){ return n + (n===1 ? ' teacher' : ' teachers'); }
+    function tip(e, text){
+      var b = $('netMap').parentNode.getBoundingClientRect(), t = $('netTip');
+      t.textContent = text; t.classList.add('on');
+      var half = t.offsetWidth/2 + 4;
+      t.style.left = Math.max(half, Math.min(b.width-half, e.clientX-b.left)) + 'px';
+      t.style.top = Math.max(44, e.clientY-b.top) + 'px';
+    }
+    function draw(total, places){
+      var g = $('netDots'), by = {}, spots = {};
+      places.forEach(function(p){
+        var c = p[0], r = p[1], n = p[2];
+        by[c] = (by[c]||0) + n;
+        var inRegion = AT[c] && AT[c][r], at = inRegion || COUNTRY[c];
+        if(!at) return;
+        var name = inRegion ? r + ', ' + c : c;
+        (spots[name] = spots[name] || {at:at, n:0}).n += n;
+      });
+      g.textContent = '';
+      Object.keys(spots).sort(function(a,b){ return spots[b].n - spots[a].n; }).forEach(function(name){
+        var s = spots[name], label = name + ': ' + word(s.n), d = document.createElementNS(NS,'circle');
+        d.setAttribute('class','dot');
+        d.setAttribute('cx', ((s.at[1]+180)*1000/360).toFixed(1));
+        d.setAttribute('cy', ((80-s.at[0])*1000/360).toFixed(1));
+        d.setAttribute('r', ((3.2+2.6*Math.sqrt(s.n)) * (innerWidth<600 ? 1.7 : 1)).toFixed(1));
+        d.addEventListener('pointermove', function(e){ tip(e,label); });
+        d.addEventListener('pointerdown', function(e){ tip(e,label); });
+        d.addEventListener('pointerleave', function(){ $('netTip').classList.remove('on'); });
+        g.appendChild(d);
+      });
+      var names = Object.keys(by).sort(function(a,b){ return by[b]-by[a] || a.localeCompare(b); });
+      var ul = $('netPlaces'); ul.textContent = '';
+      names.forEach(function(c){
+        var li = document.createElement('li'), b = document.createElement('b');
+        b.textContent = by[c]; li.appendChild(document.createTextNode(c+' ')); li.appendChild(b); ul.appendChild(li);
+      });
+      var rest = total - names.reduce(function(s,c){ return s + by[c]; }, 0);
+      if(rest > 0){ var no = document.createElement('li'); no.textContent = 'Location not given ' + rest; ul.appendChild(no); }
+      $('netCountries').textContent = names.length;
+      $('netCount').textContent = total;
+      return total;
+    }
+    function countUp(){
+      var el = $('netCount');
+      if(reduce || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function(es, o){
+        if(!es[0].isIntersecting) return;
+        o.disconnect();
+        var end = +el.textContent, t0 = performance.now();
+        (function step(t){
+          var k = Math.min(1, Math.max(0,(t-t0)/900));
+          el.textContent = Math.round(end*(1-Math.pow(1-k,3)));
+          if(k<1) requestAnimationFrame(step);
+        })(t0);
+      },{threshold:.6}).observe(el);
+    }
+    draw(SNAP.total, SNAP.places);
+    fetch(MYN_SB + '/rest/v1/rpc/network_map_stats', {headers:{apikey:MYN_KEY, Authorization:'Bearer '+MYN_KEY}})
+      .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
+      .then(function(d){
+        if(!d || !(d.total > 0) || !Array.isArray(d.places)) throw 0;
+        draw(d.total, d.places.map(function(p){ return [p.country, p.region, p.n]; }));
+      })
+      .catch(function(){})
+      .then(countUp);
+  })();
+
   // Latest blog posts: live from the MYN `posts` table (public read, active posts only).
   // The community list is Discourse's own embed (<d-topics-list>), so no CORS setup is needed.
   (function loadBlog(){
     var box = document.getElementById('blog-latest');
     if(!box) return;
-    var SB = "https://fazmwdhhessljlyxndee.supabase.co";
-    var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhem13ZGhoZXNzbGpseXhuZGVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgyNjUyNzcsImV4cCI6MjA3Mzg0MTI3N30.eqb4M8SnT6HA0wL2Kr3DPCLOAeERkDo86xwX1XMtxSs";
+    var SB = MYN_SB, KEY = MYN_KEY;
     function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
     function fmt(d){try{return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return '';}}
     function clip(s,n){s=(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;}
